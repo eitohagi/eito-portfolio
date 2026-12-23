@@ -1,72 +1,51 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import AdobeFonts from "./components/AdobeFonts";
+import TuningPanel from "./components/TuningPanel";
+import { adobeFontsProjectId, designCss } from "./design";
+import { isDev, site } from "./site";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const title = `${site.name} | ${site.nameEn}`;
+const description = `${site.nameJa}（${site.nameEn}）は、${site.statement}`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://eitohagi.vercel.app"),
+  metadataBase: new URL(site.url),
   title: {
-    default: "Eito Hagi | Creative Technologist",
-    template: "%s | Eito Hagi",
+    default: title,
+    template: `%s | ${site.nameJa} ${site.nameEn}`,
   },
-
-  description:
-    "Eito Hagi (萩 栄斗) is a Creative Technologist exploring the intersection of physics, computation, simulation, and digital art.",
-
-  keywords: [
-    "Eito Hagi",
-    "萩 栄斗",
-    "Creative Technologist",
-    "Creative Technology",
-    "Media Art",
-    "Digital Art",
-    "Creative Coding",
-    "Generative Art",
-    "Physical Simulation",
-    "TouchDesigner",
-    "Houdini",
-  ],
-
-  authors: [
-    {
-      name: "Eito Hagi",
-    },
-  ],
-
-  creator: "Eito Hagi",
-
+  description,
+  keywords: [site.nameJa, "萩 栄斗", site.nameEn, site.name, "アーティスト"],
+  authors: [{ name: site.nameJa, url: site.url }],
+  creator: site.nameJa,
   openGraph: {
-    title: "Eito Hagi | Creative Technologist",
-    description:
-      "Exploring the intersection of physics, computation, simulation, and digital art.",
+    title,
+    description,
+    siteName: site.name,
     type: "website",
-    locale: "en_US",
+    locale: "ja_JP",
+    images: ["/posters/star-flower.jpg"],
   },
-
   twitter: {
     card: "summary_large_image",
-    title: "Eito Hagi | Creative Technologist",
-    description:
-      "Exploring the intersection of physics, computation, simulation, and digital art.",
+    title,
+    description,
+    images: ["/posters/star-flower.jpg"],
   },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    // Adobe Fonts と調整パネルが <html> の属性を書き換えるため警告を抑える
+    <html lang="ja" suppressHydrationWarning>
+      <head>
+        <style dangerouslySetInnerHTML={{ __html: designCss }} />
+      </head>
+      <body>
+        {children}
+        {adobeFontsProjectId && <AdobeFonts projectId={adobeFontsProjectId} />}
+        {isDev && <TuningPanel />}
+      </body>
     </html>
   );
 }

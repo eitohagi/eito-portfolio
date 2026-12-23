@@ -1,26 +1,443 @@
 @import "tailwindcss";
 
+/* 文字サイズや余白の数値は app/design.ts にあります */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --muted: #9a9a9a;
+  --line: rgb(255 255 255 / 0.2);
+  --mincho:
+    "dnp-shuei-shogomincho-std", "DNP ShueiShogoMincho Std",
+    "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
+  color-scheme: dark;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  background: #000;
+  color: #fff;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--mincho);
+  /* 秀英初号明朝は 700 の1種類だけ */
+  font-weight: 700;
+  -webkit-font-smoothing: antialiased;
+  line-break: strict;
+}
+
+h1,
+h2,
+h3,
+strong {
+  font-weight: inherit;
+}
+
+:focus-visible {
+  outline: 1px solid #fff;
+  outline-offset: 6px;
+}
+
+.label {
+  font-size: var(--label);
+  letter-spacing: 0.2em;
+  color: var(--muted);
+}
+
+.text-link {
+  transition: color 0.3s;
+}
+.text-link:hover {
+  color: #fff;
+}
+
+.section {
+  padding: 128px var(--side);
+}
+
+/* ---------- 最初の画面 ---------- */
+
+.opening {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100svh;
+  min-height: 420px;
+  overflow: hidden;
+  padding-inline: var(--side);
+}
+.opening h1 {
+  position: relative;
+  font-size: var(--opening-name);
+  letter-spacing: var(--opening-spacing);
+  /* 最後の字間のぶんだけ中心がずれるのを直す */
+  margin-right: calc(var(--opening-spacing) * -1);
+  animation: appear 2.4s ease-out both;
+}
+/* 名前の背景の日食。画像の中心が月の中心 */
+.eclipse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--eclipse-size);
+  height: auto;
+  max-width: none;
+  translate: -50% -50%;
+  opacity: var(--eclipse-opacity);
+  pointer-events: none;
+  animation: appear 4s ease-out both;
+}
+
+/* 手の上を飛ぶ、鉛筆画の鳥の群れ */
+.birds {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  animation: appear 3s 1.4s ease-out both;
+}
+
+/* 名前を左右から包む手 (左は右の画像を反転したもの) */
+.hand {
+  position: absolute;
+  top: 45%;
+  height: min(var(--hand-size), 62svh);
+  width: auto;
+  max-width: none;
+  translate: 0 -50%;
+  pointer-events: none;
+  animation: appear 3s 0.6s ease-out both;
+}
+.hand-left {
+  scale: -1 1;
+  right: calc(50% + var(--hand-gap));
+}
+.hand-right {
+  left: calc(50% + var(--hand-gap));
+}
+.opening-about {
+  position: absolute;
+  inset: 62% var(--side) auto;
+  display: grid;
+  gap: 20px;
+  text-align: center;
+  animation: appear 2s 1.2s ease-out both;
+}
+.opening .label {
+  color: #d8d8d8;
+}
+.opening-statement {
+  font-size: var(--opening-text);
+  line-height: 2;
+  text-wrap: balance;
+  word-break: auto-phrase;
+}
+@media (min-width: 768px) {
+  .opening-about {
+    top: 72%;
+  }
+  .hand {
+    top: 44%;
+    height: min(var(--hand-size), 52svh, 50vw);
+  }
+}
+.opening-scroll {
+  position: absolute;
+  bottom: 32px;
+  animation: appear 2s 2s ease-out both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* タッチ端末では、最初の画面から作品一覧へ吸い付くように移動する */
+@media (pointer: coarse) {
+  html:has(.home) {
+    scroll-snap-type: y mandatory;
+  }
+  .opening,
+  .after-opening {
+    scroll-snap-align: start;
+  }
+}
+
+/* ---------- 作品一覧 ---------- */
+
+#works > .section:first-child {
+  padding-top: 40px;
+}
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 40px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.works {
+  display: grid;
+  grid-template-columns: repeat(var(--work-columns), minmax(0, 1fr));
+  gap: var(--work-gap);
+}
+.work {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #161616;
+}
+.work video,
+.work img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.work h3 {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 12px;
+  font-size: var(--work-title);
+  line-height: 1.4;
+  background: linear-gradient(transparent 60%, rgb(0 0 0 / 0.7));
+}
+/* マウスがある端末では、重ねたときだけ題名を出す */
+@media (hover: hover) {
+  .work h3 {
+    background: rgb(0 0 0 / 0.5);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .work:hover h3,
+  .work:focus-visible h3 {
+    opacity: 1;
+  }
+}
+.work:focus-visible {
+  z-index: 1;
+  outline-offset: 2px;
+}
+.work-dummy {
+  display: none;
+}
+[data-dummy] .work-dummy {
+  display: block;
+}
+
+/* ---------- Projects ---------- */
+
+.projects {
+  padding-block: 0 40px;
+}
+.projects .section-head {
+  margin-bottom: 0;
+}
+.projects li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  padding-block: 24px;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(16px, 1.6vw, 22px);
+  line-height: 1.6;
+}
+.project {
+  display: grid;
+  gap: 24px;
+  margin-inline: var(--side);
+  padding-block: 56px 96px;
+  border-top: 1px solid var(--line);
+}
+.project-body {
+  display: grid;
+  justify-items: start;
+  gap: 40px;
+}
+.project h2 {
+  font-size: clamp(24px, 3vw, 40px);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.project-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 56px;
+  font-size: 15px;
+}
+.project-facts dt {
+  margin-bottom: 6px;
+}
+.project .detail-text {
+  text-wrap: pretty;
+  word-break: auto-phrase;
+}
+.project video {
+  width: min(100%, 720px, 88svh);
+  height: auto;
+  background: #000;
+}
+
+/* ---------- 精神・最後 ---------- */
+
+.spirit,
+.detail-body {
+  display: grid;
+  gap: 48px;
+}
+.spirit-text {
+  text-wrap: balance;
+  word-break: auto-phrase;
+  max-width: 24em;
+  font-size: var(--spirit-text);
+  line-height: 1.9;
+}
+.closing {
+  display: grid;
+  gap: 64px;
+  margin-inline: var(--side);
+  padding: 48px 0 40px;
+  border-top: 1px solid var(--line);
+}
+.closing-text {
+  font-size: var(--closing-text);
+  line-height: 1.15;
+}
+.closing-notes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 32px;
+}
+.closing-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+
+/* ---------- 作品の詳細 ---------- */
+
+.page-nav {
+  padding: 40px var(--side);
+}
+.detail-head {
+  display: grid;
+  gap: 20px;
+  padding: 40px var(--side) 72px;
+}
+.detail-head h1 {
+  font-size: var(--detail-title);
+  line-height: 1.15;
+}
+.detail-video {
+  width: 100%;
+  max-height: 100svh;
+  background: #000;
+}
+/* 静止画の作品。切らずに1画面へ収める */
+.detail-image {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 92svh;
+  margin-inline: auto;
+}
+.detail-body dt {
+  margin-bottom: 6px;
+}
+.detail-body dd {
+  margin-bottom: 32px;
+  font-size: 15px;
+}
+.detail-text {
+  display: grid;
+  gap: 1.6em;
+  max-width: 34em;
+  font-size: var(--detail-text);
+  line-height: var(--detail-leading);
+}
+.detail-next {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  border-top: 1px solid var(--line);
+  padding-block: 56px;
+}
+
+@media (min-width: 768px) {
+  .spirit,
+  .project,
+  .detail-body {
+    grid-template-columns: 1fr 3fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opening * {
+    animation: none;
+  }
+}
+
+/* ---------- 調整パネル（開発中だけ表示） ---------- */
+
+.tuning,
+.tuning-open {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 50;
+  border: 1px solid #555;
+  background: #181818;
+  color: #eee;
+  font:
+    400 13px/1.5 system-ui,
+    sans-serif;
+}
+.tuning-open {
+  padding: 10px 18px;
+}
+.tuning {
+  display: flex;
+  flex-direction: column;
+  width: min(300px, calc(100vw - 32px));
+  max-height: min(640px, 70svh);
+}
+.tuning header,
+.tuning footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 14px;
+}
+.tuning-body {
+  display: grid;
+  gap: 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 14px 14px;
+}
+.tuning legend {
+  color: #aaa;
+}
+.tuning-choice {
+  display: flex;
+  gap: 8px;
+}
+.tuning-param {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  margin-top: 6px;
+}
+.tuning-param input {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+.tuning button {
+  text-decoration: underline;
+}
+.tuning button:disabled {
+  opacity: 0.4;
 }

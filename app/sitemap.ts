@@ -1,32 +1,18 @@
 import type { MetadataRoute } from "next";
+import { site } from "./site";
+import { works } from "./works-data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://eitohagi.vercel.app";
-
-  return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/works/light`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/works/star-flower`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/works/gravity-lens`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
+  const pages = [
+    { path: "", priority: 1 },
+    { path: "/projects", priority: 0.7 },
+    ...works.map((w) => ({ path: `/works/${w.slug}`, priority: 0.8 })),
   ];
+
+  return pages.map(({ path, priority }) => ({
+    url: `${site.url}${path}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly",
+    priority,
+  }));
 }

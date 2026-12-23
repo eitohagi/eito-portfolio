@@ -1,230 +1,118 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { site } from "../../site";
+import { works } from "../../works-data";
 
-const works = {
-  light: {
-    number: "01",
-    title: "灯り",
-    year: "2026",
-    category: "GENERATIVE ART",
-    tools: "TouchDesigner / GLSL",
-    video: "/videos/street-light.mp4",
+type Props = { params: Promise<{ slug: string }> };
 
-    description:
-      "A visual study exploring artificial light, urban atmosphere, and the subtle presence of illumination and human-made sound.",
+export const dynamicParams = false;
 
-    concept:
-      "On a rainy night, artificial light does not simply illuminate the street. It meets the rain, scatters through the air, and becomes part of the atmosphere around us. This work explores the encounter between streetlights and rain through a particle-based system. Rather than simply simulating the physical behavior of light, it focuses on the subtle harmony that emerges between nature and things created by humans. Sound and light, both shaped by human intervention, respond to one another within the rain, forming an environment that exists somewhere between the artificial and the natural.",
-  },
+export function generateStaticParams() {
+  return works.map(({ slug }) => ({ slug }));
+}
 
-  "star-flower": {
-    number: "02",
-    title: "FLOWER OF THE STAR",
-    year: "2026",
-    category: "GENERATIVE ART",
-    tools: "TouchDesigner / GPU Particles",
-    video: "/videos/star-flower.mp4",
-
-    description:
-      "A generative particle work inspired by stars, light, and the distortion of nebulae.",
-
-    concept:
-      "Light is something we can observe, but never hold. It passes through space and disappears beyond our reach. What if there were a lens, like a metamaterial, capable of capturing and preserving light? This work begins with that imaginary possibility. If light traveling through the universe could be held within such a material, perhaps a fragment of the cosmos itself could be kept in the palm of our hand. FLOWER OF THE STAR explores this idea of preserving light — imagining a small, contained universe formed from something that, by nature, cannot remain still.",
-  },
-
-  "gravity-lens": {
-    number: "03",
-    title: "DISTORT LIGHT AND GRAVITY LENSES",
-    year: "2026",
-    category: "PHYSICS / VISUAL STUDY",
-    tools: "TouchDesigner / Lens Distort",
-    video: "/videos/gravity-lens.mp4",
-
-    description:
-      "A visual experiment exploring the distortion of metallic material through the idea of gravitational lensing.",
-
-    concept:
-      "In the universe, massive objects distort the structure of spacetime. Light traveling through this distorted space is bent, producing the phenomenon we observe as gravitational lensing. But what if such an immense distortion could act upon something tangible? This work translates that question into a physical simulation. Instead of light, gravitational distortion is imagined as acting upon a massive metallic chain. Its structure bends and moves under forces inspired by the deformation of spacetime. By bringing a phenomenon that normally exists on an astronomical scale into an artificial material, the work explores how cosmic forces might be perceived through matter.",
-  },
-};
-
-type WorkSlug = keyof typeof works;
-
-/* =========================================================
-   SEO METADATA
-========================================================= */
-
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const work = works[slug as WorkSlug];
+  const work = works.find((w) => w.slug === slug);
+  if (!work) return {};
 
-  if (!work) {
-    return {};
-  }
-
-  const url = `https://eitohagi.vercel.app/works/${slug}`;
+  const title = `${work.title} | ${site.nameJa} ${site.nameEn}`;
+  const description = `${site.nameJa}（${site.nameEn}）の作品「${work.title}」。${work.text[0] ?? ""}`;
+  const url = `/works/${slug}`;
 
   return {
     title: work.title,
-
-    description: `${work.description} A work by Eito Hagi (萩 栄斗), Creative Technologist.`,
-
-    alternates: {
-      canonical: url,
-    },
-
-    authors: [
-      {
-        name: "Eito Hagi",
-        url: "https://eitohagi.vercel.app/",
-      },
-    ],
-
-    creator: "Eito Hagi",
-
+    description,
+    alternates: { canonical: url },
     openGraph: {
-      title: `${work.title} | Eito Hagi`,
-      description: `${work.description} A work by Eito Hagi (萩 栄斗).`,
+      title,
+      description,
       url,
       type: "article",
-      siteName: "Eito Hagi | Creative Technologist",
+      siteName: site.name,
+      locale: "ja_JP",
+      images: [work.poster],
     },
-
     twitter: {
       card: "summary_large_image",
-      title: `${work.title} | Eito Hagi`,
-      description: `${work.description} A work by Eito Hagi (萩 栄斗).`,
+      title,
+      description,
+      images: [work.poster],
     },
   };
 }
 
-/* =========================================================
-   WORK PAGE
-========================================================= */
-
-export default async function WorkPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function WorkPage({ params }: Props) {
   const { slug } = await params;
+  const index = works.findIndex((w) => w.slug === slug);
+  if (index === -1) notFound();
 
-  const work = works[slug as WorkSlug];
-
-  if (!work) {
-    notFound();
-  }
+  const work = works[index];
+  const next = works[(index + 1) % works.length];
 
   return (
-    <main className="min-h-screen bg-black text-white">
-
-      {/* BACK */}
-      <section className="px-10 pb-20 pt-10">
-        <Link
-          href="/"
-          className="text-xs tracking-[0.3em] text-gray-500 transition hover:text-white"
-        >
+    <main>
+      <nav className="page-nav">
+        <Link href="/#works" className="label text-link">
           ← BACK
         </Link>
-      </section>
+      </nav>
 
-      {/* TITLE */}
-      <section className="px-10 pb-20">
-        <p className="mb-5 text-xs tracking-[0.3em] text-gray-500">
-          {work.number} / {work.category}
+      <header className="detail-head">
+        <h1>{work.title}</h1>
+        <p className="label">
+          {site.nameEn} / {site.role}
         </p>
+      </header>
 
-        <h1 className="max-w-6xl text-6xl leading-[0.9] tracking-tight md:text-9xl">
-          {work.title}
-        </h1>
-
-        <p className="mt-6 text-xs tracking-[0.2em] text-gray-600">
-          A WORK BY EITO HAGI / CREATIVE TECHNOLOGIST
-        </p>
-      </section>
-
-      {/* VIDEO */}
-      <section className="w-full">
+      {work.video ? (
         <video
+          className="detail-video"
           src={work.video}
+          poster={work.poster}
           autoPlay
           muted
           loop
           playsInline
           controls
-          className="w-full"
         />
+      ) : (
+        // eslint-disable-next-line @next/next/no-img-element -- 軽量化済み
+        <img
+          className="detail-image"
+          src={work.poster}
+          alt={`${site.nameJa}の作品「${work.title}」`}
+          {...work.imageSize}
+        />
+      )}
+
+      <section className="section detail-body">
+        <dl>
+          {work.year && (
+            <>
+              <dt className="label">YEAR</dt>
+              <dd>{work.year}</dd>
+            </>
+          )}
+          <dt className="label">CREATOR</dt>
+          <dd>萩 栄斗 / Hagi Eito</dd>
+        </dl>
+        <div className="detail-text">
+          {work.text.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
       </section>
 
-      {/* INFORMATION */}
-      <section className="grid gap-16 px-10 py-32 md:grid-cols-[1fr_2fr]">
-
-        <div className="space-y-10 text-sm">
-
-          {/* YEAR */}
-          <div>
-            <p className="mb-2 text-gray-600">
-              YEAR
-            </p>
-
-            <p>
-              {work.year}
-            </p>
-          </div>
-
-          {/* TOOLS */}
-          <div>
-            <p className="mb-2 text-gray-600">
-              TOOLS
-            </p>
-
-            <p>
-              {work.tools}
-            </p>
-          </div>
-
-          {/* CREATOR */}
-          <div>
-            <p className="mb-2 text-gray-600">
-              CREATOR
-            </p>
-
-            <p>
-              Eito Hagi / 萩 栄斗
-            </p>
-          </div>
-
-        </div>
-
-        <div>
-
-          <p className="max-w-4xl text-3xl leading-tight tracking-tight md:text-5xl">
-            {work.description}
-          </p>
-
-          <p className="mt-12 max-w-2xl text-base leading-8 text-gray-500">
-            {work.concept}
-          </p>
-
-        </div>
-
-      </section>
-
-      {/* NEXT AREA */}
-      <section className="border-t border-white/20 px-10 py-24">
-        <Link
-          href="/"
-          className="text-sm tracking-[0.2em] text-gray-500 transition hover:text-white"
-        >
-          VIEW ALL WORKS →
+      <nav className="page-nav detail-next">
+        <Link href="/#works" className="label text-link">
+          作品一覧
         </Link>
-      </section>
-
+        <Link href={`/works/${next.slug}`} className="text-link">
+          次の作品　{next.title} →
+        </Link>
+      </nav>
     </main>
   );
 }
