@@ -77,14 +77,6 @@ export const works: Work[] = [
     text: [],
   },
   {
-    slug: "rainbow-fish",
-    title: "虹魚",
-    video: "/videos/rainbow-fish.mp4",
-    preview: "/videos/preview/rainbow-fish.mp4",
-    poster: "/posters/rainbow-fish.jpg",
-    text: [],
-  },
-  {
     slug: "planet",
     title: "惑星",
     video: "/videos/planet.mp4",
