@@ -57,7 +57,7 @@ export const works: Work[] = [
     title: "貴婦人",
     poster: "/posters/noble-lady.jpg",
     imageSize: { width: 986, height: 692 },
-    text: [],
+    text: ["幾何学と曲線の歪の関係の中にどこか不穏な影を感じさせる婦人の横顔となっている。"],
   },
   {
     slug: "deep-star",
@@ -65,7 +65,7 @@ export const works: Work[] = [
     video: "/videos/deep-star.mp4",
     preview: "/videos/preview/deep-star.mp4",
     poster: "/posters/deep-star.jpg",
-    text: [],
+    text: ["星が爆発し、周りの塵や星と合体する生命的な合成を表現。"],
   },
   {
     slug: "flowing-wall",
@@ -74,7 +74,7 @@ export const works: Work[] = [
     preview: "/videos/preview/flowing-wall.mp4",
     poster: "/posters/flowing-wall.jpg",
     tile: "wide",
-    text: [],
+    text: ["岩石の壁が流体のように変遷する空間。"],
   },
   {
     slug: "planet",
@@ -82,7 +82,7 @@ export const works: Work[] = [
     video: "/videos/planet.mp4",
     preview: "/videos/preview/planet.mp4",
     poster: "/posters/planet.jpg",
-    text: [],
+    text: ["流星が惑星の周回軌道から外れ放散していく映像ではあるが、放散を続けるだけでなく相関を持ちながら蠢いている。"],
   },
   {
     slug: "hydrangea",
@@ -90,7 +90,7 @@ export const works: Work[] = [
     video: "/videos/hydrangea.mp4",
     preview: "/videos/preview/hydrangea.mp4",
     poster: "/posters/hydrangea.jpg",
-    text: [],
+    text: ["ノイズという人工的に生み出された不規則さに目を向け自然の風景を表現。"],
   },
   {
     slug: "life",
@@ -99,7 +99,7 @@ export const works: Work[] = [
     preview: "/videos/preview/life.mp4",
     poster: "/posters/life.jpg",
     tile: "whole",
-    text: [],
+    text: ["幾何学的、数学的事象から生命を考察した作品。光の色の重なりにも注目していただきたい。"],
   },
   {
     slug: "universe",
@@ -108,6 +108,6 @@ export const works: Work[] = [
     preview: "/videos/preview/universe.mp4",
     poster: "/posters/universe.jpg",
     tile: "wide",
-    text: [],
+    text: ["自分の考える宇宙の現象を同時固有的に映像化した作品だ。"],
   },
 ];
