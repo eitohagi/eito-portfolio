@@ -102,6 +102,15 @@ export const works: Work[] = [
     text: ["幾何学的、数学的事象から生命を考察した作品。光の色の重なりにも注目していただきたい。"],
   },
   {
+    slug: "crystal-noise",
+    title: "クリスタルノイズ",
+    video: "/videos/crystal-noise.mp4",
+    preview: "/videos/preview/crystal-noise.mp4",
+    poster: "/posters/crystal-noise.jpg",
+    tile: "whole",
+    text: ["結晶化する水晶の成長とそれにリアクティブに反応するオブジェクトを配置。"],
+  },
+  {
     slug: "universe",
     title: "宇宙",
     video: "/videos/universe.mp4",
