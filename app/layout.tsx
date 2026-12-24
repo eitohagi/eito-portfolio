@@ -5,7 +5,7 @@ import { adobeFontsProjectId, designCss } from "./design";
 import { isDev, site } from "./site";
 import "./globals.css";
 
-const title = `${site.name} | ${site.nameEn}`;
+const title = site.name;
 const description = `${site.nameJa}（${site.nameEn}）は、${site.statement}`;
 
 export const metadata: Metadata = {

@@ -1,7 +1,7 @@
 export const site = {
   url: "https://eitohagi.vercel.app",
   /** 検索結果に出したいサイト名 */
-  name: "萩栄斗ホームページ",
+  name: "萩栄斗｜ホームページ",
   nameJa: "萩栄斗",
   nameEn: "Hagi Eito",
   role: "ARTIST",

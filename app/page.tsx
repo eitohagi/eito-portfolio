@@ -16,7 +16,7 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": `${site.url}/#website`,
       name: site.name,
-      alternateName: [site.nameJa, site.nameEn],
+      alternateName: ["萩栄斗ホームページ", site.nameJa, site.nameEn],
       url: `${site.url}/`,
       inLanguage: "ja",
       publisher: { "@id": `${site.url}/#person` },
