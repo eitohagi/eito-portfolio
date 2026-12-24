@@ -17,6 +17,12 @@ export type Work = {
   preview?: string;
   poster: string;
   imageSize?: { width: number; height: number };
+  /**
+   * 一覧での見せ方。省略すると正方形に切り抜く
+   * wide : 2マスぶんの幅で全体を見せる（左右いっぱいに絵がある映像）
+   * whole: 1マスの中に全体を収める（背景が黒い映像）
+   */
+  tile?: "wide" | "whole";
   /** 段落ごとに分けて書く */
   text: string[];
 };
@@ -51,6 +57,65 @@ export const works: Work[] = [
     title: "貴婦人",
     poster: "/posters/noble-lady.jpg",
     imageSize: { width: 986, height: 692 },
+    text: [],
+  },
+  {
+    slug: "deep-star",
+    title: "深星",
+    video: "/videos/deep-star.mp4",
+    preview: "/videos/preview/deep-star.mp4",
+    poster: "/posters/deep-star.jpg",
+    text: [],
+  },
+  {
+    slug: "flowing-wall",
+    title: "流壁",
+    video: "/videos/flowing-wall.mp4",
+    preview: "/videos/preview/flowing-wall.mp4",
+    poster: "/posters/flowing-wall.jpg",
+    tile: "wide",
+    text: [],
+  },
+  {
+    slug: "rainbow-fish",
+    title: "虹魚",
+    video: "/videos/rainbow-fish.mp4",
+    preview: "/videos/preview/rainbow-fish.mp4",
+    poster: "/posters/rainbow-fish.jpg",
+    text: [],
+  },
+  {
+    slug: "planet",
+    title: "惑星",
+    video: "/videos/planet.mp4",
+    preview: "/videos/preview/planet.mp4",
+    poster: "/posters/planet.jpg",
+    text: [],
+  },
+  {
+    slug: "hydrangea",
+    title: "紫陽花",
+    video: "/videos/hydrangea.mp4",
+    preview: "/videos/preview/hydrangea.mp4",
+    poster: "/posters/hydrangea.jpg",
+    text: [],
+  },
+  {
+    slug: "life",
+    title: "生命",
+    video: "/videos/life.mp4",
+    preview: "/videos/preview/life.mp4",
+    poster: "/posters/life.jpg",
+    tile: "whole",
+    text: [],
+  },
+  {
+    slug: "universe",
+    title: "宇宙",
+    video: "/videos/universe.mp4",
+    preview: "/videos/preview/universe.mp4",
+    poster: "/posters/universe.jpg",
+    tile: "wide",
     text: [],
   },
 ];

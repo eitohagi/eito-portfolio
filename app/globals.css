@@ -193,6 +193,19 @@ strong {
   height: 100%;
   object-fit: cover;
 }
+/* 切り抜かずに全体を見せるタイル */
+.work-wide,
+.work-whole {
+  background: #000;
+}
+.work-wide video,
+.work-whole video {
+  object-fit: contain;
+}
+.work-wide {
+  grid-column: span min(2, var(--work-columns));
+  aspect-ratio: 2;
+}
 .work h3 {
   position: absolute;
   inset: 0;

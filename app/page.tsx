@@ -92,7 +92,7 @@ export default function Home() {
               <Link
                 key={work.slug}
                 href={`/works/${work.slug}`}
-                className="work"
+                className={work.tile ? `work work-${work.tile}` : "work"}
               >
                 {work.preview ? (
                   <LazyVideo src={work.preview} poster={work.poster} />
@@ -110,7 +110,7 @@ export default function Home() {
             ))}
 
             {isDev &&
-              Array.from({ length: 12 - works.length }, (_, i) => (
+              Array.from({ length: Math.max(0, 16 - works.length) }, (_, i) => (
                 <div key={i} className="work work-dummy">
                   <h3>仮の作品</h3>
                 </div>
